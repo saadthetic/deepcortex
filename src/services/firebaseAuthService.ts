@@ -17,15 +17,15 @@ export const USER_PROFILE_STORAGE_KEY = 'deepcortex_user_profile_v1';
 export const PATIENT_RECORDS_KEY = 'deepcortex_patient_records_v1';
 export const SUPPORT_TICKETS_KEY = 'deepcortex_support_tickets_v2';
 
-// Client Firebase configuration (configured with user project credentials)
+// Client Firebase configuration loaded strictly from environment variables (.env)
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyDWeHRBA2sUJgVtcy0o5lfEH1NLz76vVJQ',
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || 'deepcortex-ai.firebaseapp.com',
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || 'deepcortex-ai',
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || 'deepcortex-ai.firebasestorage.app',
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '444447744977',
-  appId: import.meta.env.VITE_FIREBASE_APP_ID || '1:444447744977:web:f21fa632e6b05246e936f0',
-  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || 'G-CTVKYYFRV6',
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || '',
 };
 
 const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
